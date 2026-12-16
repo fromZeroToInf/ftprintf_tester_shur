@@ -1,4 +1,4 @@
-![panda.png][Panda.png]
+![panda](Panda.png)
 # ftprintf_tester
 
 A small tester for the 42 project **ft_printf**. It compares your `ft_printf` with the real `printf` from the standard library (via `snprintf`).
