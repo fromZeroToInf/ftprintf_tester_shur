@@ -30,7 +30,7 @@ sh public_tests.sh    # mandatory part, optional bonus and more tests from Tripo
 For every case, both the **output** (byte by byte, including `'\0'`) and the **return value** are compared with `snprintf`.
 
 - **Mandatory part:** `%c %s %p %d %i %u %x %X %%` without flags, including edge cases such as `INT_MIN`, `UINT_MAX`, `ULONG_MAX`, `NULL` for `%s` and `%p`, and mixed format strings with several arguments.
-- **Bonus part:** all combinations of the flags `-0.# +` with field width and precision.
+- **Bonus part:** combinations of the flags `-0.# +` with field width and precision.
 
 The reference is glibc (Linux). On macOS some outputs differ, e.g. `%p` with `NULL`.
 
