@@ -83,7 +83,7 @@ void	print_test(const char *funcname, int correct, int total)
 
 	if (correct == total)
 		color = GREEN;
-	printf("%s%-40s %3d / %-3d\n", color, funcname, correct, total);
+	printf("%s%-40s %3d / %-3d%s\n", color, funcname, correct, total, RESET);
 }
 
 int	get_tval(t_parse_rules *t, int state)
@@ -130,4 +130,22 @@ int	parse_rule_checker(t_parse_rules *t, char *positivs)
 			return (0);
 	}
 	return (1);
+}
+
+/* Vergleicht eine abgefangene ft_printf-Ausgabe mit der Erwartung von snprintf.
+   Prueft Laenge, Inhalt (memcmp, damit auch '\0' zaehlt) und Rueckgabewert.
+   Rueckgabe: 1 wenn alles stimmt, sonst 0 (und Fehlerdetails werden ausgegeben). */
+int	check_output(const char *func, const char *input, const char *exp,
+		int exp_ret, const char *got, int got_len, int got_ret, int testcase)
+{
+	char	exp_str[64];
+	char	got_str[64];
+
+	if (got_len == exp_ret && got_ret == exp_ret
+		&& memcmp(got, exp, exp_ret) == 0)
+		return (1);
+	snprintf(exp_str, sizeof(exp_str), "|%s| (ret %d)", exp, exp_ret);
+	snprintf(got_str, sizeof(got_str), "|%s| (ret %d)", got, got_ret);
+	print_details(func, input, exp_str, got_str, testcase);
+	return (0);
 }

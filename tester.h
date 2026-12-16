@@ -24,4 +24,7 @@ void	print_test(const char *func, int correct, int total);
 int		assert_ulong(void *exp, void *res);
 int		get_tval(t_parse_rules *t, int state);
 int		parse_rule_checker(t_parse_rules *t, char *positivs);
+int		check_output(const char *func, const char *input, const char *exp,
+			int exp_ret, const char *got, int got_len, int got_ret,
+			int testcase);
 #endif
